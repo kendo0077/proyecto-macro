@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacroLab · FIX e inflación | UNAM</title>
+<style>
+:root{--ink:#193449;--muted:#667f90;--teal:#0b837c;--red:#cf626c;--gold:#c99651;--bg:#f4f7f9;--border:#dce7ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5}
+.container{max-width:1370px;margin:0 auto;padding:22px 26px 75px}.hero{background:linear-gradient(114deg,#112b45,#16566b 76%,#0e8681);color:white;border-radius:23px;padding:32px 36px;margin-bottom:24px;box-shadow:0 15px 35px #132e461b}
+.hero .eyebrow{color:#a6f6ee;letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:750}.hero h1{font-size:39px;line-height:1.08;margin:10px 0}.hero h1 span{color:#b3f7eb}.hero p{margin:9px 0 0;color:#e1f0f5;font-size:16px;max-width:800px}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px;align-items:start}.sidebar{background:white;border:1px solid var(--border);border-radius:18px;padding:22px;position:sticky;top:15px;box-shadow:0 3px 15px #12303c0b}
+.sidebar h2{font-size:16px;margin:0 0 16px}.sidebar label{display:block;color:#496276;font-weight:650;font-size:12px;margin:16px 0 6px}.sidebar select{width:100%;height:40px;padding:6px 8px;border:1px solid #c7d8e1;background:#fbfdfe;border-radius:9px;font-size:13px;color:var(--ink)}.sidebar small{color:var(--muted);line-height:1.45;display:block;margin-top:8px}.check{display:flex;align-items:center;gap:9px;margin:18px 0;font-size:13px;color:#34576a}.check input{accent-color:var(--teal);width:16px;height:16px}.side-actions button{width:100%;margin-top:9px}.small{font-size:12px;color:var(--muted)}button{background:var(--teal);border:1px solid var(--teal);color:white;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:750;cursor:pointer}button:hover{filter:brightness(.95)}button.secondary{background:white;color:var(--ink);border-color:#cbdbe3}.side-foot{border-top:1px solid var(--border);padding-top:17px;margin-top:22px}.side-foot strong{font-size:12px;color:var(--ink)}
+.tag{font-size:12px;font-weight:650;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.intro h2{margin:0;font-size:24px}.intro p{margin:2px 0 0;color:var(--muted);font-size:13px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric,.card,.equation{background:white;border:1px solid var(--border);border-radius:15px;padding:17px 20px;box-shadow:0 3px 15px #132e4610}.metric .k{font-size:12px;color:#617a87;font-weight:650}.metric .v{font-size:29px;letter-spacing:-.05em;font-weight:800;color:var(--ink);margin-top:7px}.metric .u{font-size:11px;color:#78909a;margin-top:4px}.equation{margin:15px 0 19px;padding:19px 24px;background:linear-gradient(106deg,#ffffff,#f0f9f8)}.equation strong{font-size:12px;letter-spacing:.04em;color:var(--teal);text-transform:uppercase}.equation .eq{font-size:24px;font-weight:800;color:#153a48;margin:6px 0}.equation p{font-size:13px;line-height:1.6;color:#58717d;margin:5px 0}.charts{display:grid;grid-template-columns:1.08fr 1fr;gap:15px}.card{min-width:0}.card h3{font-size:17px;letter-spacing:-.02em;margin:0 0 4px}.card .sub{font-size:12px;color:var(--muted);margin-bottom:12px}.card svg{width:100%;height:auto}.full{grid-column:1 / -1}.flex{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.sectionTitle{margin:24px 0 12px;font-size:21px;letter-spacing:-.04em}.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:5px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}.line{width:22px;height:3px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:5px}.table-container{width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin:9px 0}th,td{text-align:right;padding:11px 9px;border-bottom:1px solid #e6edf1}th{background:#f4f8fa;color:#526a7a;font-weight:750}td:first-child,th:first-child{text-align:left}.status{display:inline-block;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:750}.okay{background:#dcf4eb;color:#126e4b}.soft{background:#fff3de;color:#805e25}.note{padding:14px;border-radius:11px;border:1px solid #d4e7ed;background:#f4fafc;color:#476677;font-size:13px;margin-top:12px}.warning{padding:12px;border-radius:11px;background:#fff1e9;border:1px solid #f0d2c2;color:#8b4d38;font-size:13px;margin:11px 0}.footer{text-align:center;color:#7f929c;font-size:12px;margin:40px auto 0}.expl{color:#516b7a;font-size:13px}.download{display:flex;gap:10px;flex-wrap:wrap}.scenario{display:flex;gap:17px;align-items:center;flex-wrap:wrap}.scenario input{width:280px;accent-color:var(--teal)}.scenario output{font-size:26px;color:var(--teal);font-weight:800}a{color:var(--teal)}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{position:static}.charts{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.container{padding:12px}.hero{padding:25px}.hero h1{font-size:30px}.metrics{gap:8px}.metric{padding:14px}.metric .v{font-size:22px}.equation .eq{font-size:19px}}
+</style></head><body><div class="container">
+<header class="hero"><div class="eyebrow">UNAM · ENES León · Macroeconomía II</div><h1>MacroLab <span>/ FIX e inflación</span></h1><p>Analizador de mínimos cuadrados ordinarios · México, 2020–2025 · Gráficas, coeficientes, sensibilidad y descarga de datos.</p></header>
+<div class="layout"><aside class="sidebar"><h2>⚙ Configurar análisis</h2><label for="start">Mes inicial</label><select id="start"></select><label for="end">Mes final</label><select id="end"></select><label for="lag">Rezago económico de X</label><select id="lag"><option value="0">0 meses — mismo mes</option><option value="1">1 mes</option><option value="2">2 meses</option><option value="3">3 meses</option></select><label for="method">Errores estándar</label><select id="method"><option value="classic">Clásico MCO</option><option value="hc3">Robusto HC3</option><option value="hac2">HAC (2 rezagos)</option></select><div class="check"><input type="checkbox" id="exclude"><label for="exclude" style="margin:0;font-size:13px">Excluir marzo y abril de 2020</label></div><div class="side-actions"><button class="secondary" id="reset">Restablecer</button></div><div class="side-foot"><strong>Acerca de la base</strong><small>73 niveles mensuales (dic. 2019–dic. 2025) y 72 tasas de variación. Datos integrados de una compilación previa; falta el cotejo directo íntegro del FIX 2024–2025.</small><small>Fuentes de referencia: <a href="https://www.inegi.org.mx/temas/inpc/" target="_blank" rel="noopener">INEGI</a> · <a href="https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CF86" target="_blank" rel="noopener">Banxico SIE</a></small></div></aside>
+<main><div class="intro"><div><h2>Panel de resultados</h2><p id="note">Calculando las 72 observaciones…</p></div><span class="tag">Regresión lineal simple</span></div>
+<div id="loading" class="card">Preparando modelo y gráficas…</div><div id="content" hidden>
+<div class="metrics"><div class="metric"><div class="k">Pendiente b</div><div class="v" id="metricSlope">—</div><div class="u">pp de inflación por 1% de FIX</div></div><div class="metric"><div class="k">R²</div><div class="v" id="metricR2">—</div><div class="u">Ajuste del modelo</div></div><div class="metric"><div class="k">Valor p de b</div><div class="v" id="metricP">—</div><div class="u">Significancia estadística</div></div><div class="metric"><div class="k">N de meses</div><div class="v" id="metricN">—</div><div class="u">Pares de observaciones</div></div></div>
+<div class="equation"><strong>Ecuación estimada</strong><div class="eq" id="eq">—</div><p id="eval">—</p></div>
+<div class="charts"><section class="card"><h3>Dispersión y recta de regresión</h3><div class="sub">Cada punto representa un mes; la recta muestra el ajuste MCO.</div><div id="scatter"></div><div class="legend"><span><i class="dot" style="background:#0b837c"></i>Meses</span><span><i class="dot" style="background:#d36a72"></i>Mar. y abr. 2020</span><span><i class="line"></i>Recta estimada</span></div></section>
+<section class="card"><h3>Dinámica del tipo de cambio</h3><div class="sub">Variación porcentual mensual del FIX (pesos por dólar).</div><div id="lineX"></div></section>
+<section class="card"><h3>Inflación mensual</h3><div class="sub">Variación porcentual mensual del INPC general.</div><div id="lineY"></div></section>
+<section class="card"><h3>Residuos del modelo</h3><div class="sub">Diferencia entre inflación observada y estimada.</div><div id="residual"></div></section></div>
+<h2 class="sectionTitle">Tabla de coeficientes</h2><section class="card"><div class="table-container"><table><thead><tr><th>Parámetro</th><th>Coeficiente</th><th>Error estándar</th><th>Estadístico t</th><th>Valor p</th></tr></thead><tbody id="coef"></tbody></table></div><div id="significance"></div><p class="expl">Cambiar a HC3 o HAC modifica la incertidumbre estadística, pero no la ecuación estimada ni el R². La regresión no demuestra causalidad.</p></section>
+<h2 class="sectionTitle">Comparación de sensibilidad</h2><section class="card"><p class="expl">Se repite la regresión sin marzo y abril de 2020, para evaluar cuánto dependen los resultados de esos dos meses extraordinarios. No los quitamos del modelo principal automáticamente.</p><div class="table-container"><table><thead><tr><th>Muestra</th><th>Meses</th><th>Pendiente b</th><th>R²</th><th>Valor p</th></tr></thead><tbody id="sensitivity"></tbody></table></div></section>
+<h2 class="sectionTitle">Comprende tu regresión</h2><section class="card"><h3>¿Y si el FIX cambiara…?</h3><p class="expl">Mueve el control para ver lo que predice la ecuación para un porcentaje hipotético del FIX. No es una predicción causal.</p><div class="scenario"><input type="range" min="-15" max="25" step="0.5" value="5" id="scenario"><span id="scenarioValue">+5%</span><div><div class="small">Inflación ajustada</div><output id="scenarioOutput">—</output></div></div><hr style="border:none;border-top:1px solid #e3edf1;margin:18px 0"><p class="expl"><strong>Pendiente b:</strong> cuánto cambia la inflación mensual estimada por 1% adicional de variación del FIX. <strong>R²:</strong> proporción de variabilidad explicada. <strong>Valor p:</strong> evidencia estadística contra la hipótesis de pendiente cero, según los supuestos del método escogido.</p><p class="expl"><strong>Rezago económico:</strong> comparar FIX de enero con inflación de marzo si seleccionas 2. <strong>HAC con 2 rezagos:</strong> ajuste de los errores estándar frente a posible autocorrelación de corto plazo; no desplaza los datos ni cambia la ecuación.</p></section>
+<h2 class="sectionTitle">Datos y descargas</h2><section class="card"><div class="download"><button id="download">Descargar base analizada (CSV)</button><button class="secondary" id="downloadSummary">Descargar resultados (TXT)</button></div><div id="smallWarning" class="warning" hidden>La selección tiene menos de 40 observaciones; la rúbrica recomienda al menos 40.</div><div class="table-container"><table><thead><tr><th>Fecha</th><th>FIX (MXN/USD)</th><th>INPC</th><th>X %</th><th>Y %</th></tr></thead><tbody id="rawTable"></tbody></table></div><p id="dataMore" class="small"></p><p class="small">Fuentes de referencia: INEGI (INPC general) y Banxico (FIX mensual). Serie compilada previamente para este proyecto, no archivo exportado directamente de los portales. Fecha de consulta declarada: 19/11/2026; verificar íntegramente 2024–2025 antes de entregar.</p></section>
+</div></main></div><footer class="footer">MacroLab · Herramienta original de análisis para el proyecto de Macroeconomía II · No afiliada a INEGI, Banxico o UNAM</footer></div>
+<script>
+/* MacroLab — cálculos de mínimos cuadrados para dashboard autónomo.
+   Este módulo no depende de bibliotecas externas. */
+function gammaLog(z){
+  const p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(z<0.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-gammaLog(1-z);
+  z-=1;let x=p[0];for(let i=1;i<9;i++)x+=p[i]/(z+i);
+  let t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x);
+}
+function betaFrac(a,b,x){
+  const FPMIN=1e-30,EPS=3e-14,MAX=250;
+  let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;
+  for(let m=1;m<=MAX;m++){
+    let m2=2*m;
+    let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;
+    d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;
+    d=1/d;let del=d*c;h*=del;if(Math.abs(del-1)<EPS)break;
+  }
+  return h;
+}
+function betaRegular(a,b,x){
+  if(x<=0)return 0;if(x>=1)return 1;
+  const bt=Math.exp(gammaLog(a+b)-gammaLog(a)-gammaLog(b)+a*Math.log(x)+b*Math.log1p(-x));
+  if(x<(a+1)/(a+b+2))return bt*betaFrac(a,b,x)/a;
+  return 1-bt*betaFrac(b,a,1-x)/b;
+}
+function pvalueT(t,df){
+  if(!Number.isFinite(t))return 0;
+  if(df<=0)return NaN;
+  return Math.max(0,Math.min(1,betaRegular(df/2,.5,df/(df+t*t))));
+}
+function matrix2mul(A,B){return [
+  [A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],
+  [A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]
+];}
+function buildData(raw){return raw.map((d,i)=>({
+  fecha:d.fecha, fix:Number(d.FIX_promedio_mensual),inpc:Number(d.INPC_general),
+  x:i?100*(d.FIX_promedio_mensual/raw[i-1].FIX_promedio_mensual-1):NaN,
+  y:i?100*(d.INPC_general/raw[i-1].INPC_general-1):NaN
+}));}
+function selectData(rows,start,end,lag,excl){return rows.map((r,i)=>({...r,xmodel:i>=lag?rows[i-lag].x:NaN})).filter(r=>
+  r.fecha>=start&&r.fecha<=end&&!((r.fecha==='2020-03'||r.fecha==='2020-04')&&excl)&&Number.isFinite(r.xmodel)&&Number.isFinite(r.y)
+);}
+function regression(rows,method='classic'){
+  const n=rows.length;
+  if(n<4)throw Error('Se necesitan al menos cuatro observaciones.');
+  const sx=rows.reduce((z,r)=>z+r.xmodel,0),sy=rows.reduce((z,r)=>z+r.y,0);
+  const mx=sx/n,my=sy/n;
+  let ssx=0,ssy=0,ssxy=0;
+  for(const r of rows){ssx+=(r.xmodel-mx)**2;ssy+=(r.y-my)**2;ssxy+=(r.xmodel-mx)*(r.y-my);}
+  if(ssx<1e-13)throw Error('X no presenta suficiente variabilidad.');
+  const b=ssxy/ssx,a=my-b*mx;
+  let sse=0;const fitted=rows.map(r=>a+b*r.xmodel);
+  const resid=rows.map((r,i)=>{const u=r.y-fitted[i];sse+=u*u;return u;});
+  const r2=ssy>0?1-sse/ssy:1;
+  const det=n*rows.reduce((v,r)=>v+r.xmodel*r.xmodel,0)-sx*sx;
+  const inv=[[rows.reduce((v,r)=>v+r.xmodel*r.xmodel,0)/det,-sx/det],[-sx/det,n/det]];
+  let cov;
+  if(method==='classic')cov=inv.map(row=>row.map(v=>v*sse/(n-2)));
+  else{
+    let meat=[[0,0],[0,0]];
+    function accrue(i,j,weight){const vi=[1,rows[i].xmodel],vj=[1,rows[j].xmodel],u=resid[i]*resid[j]*weight;
+      for(let p=0;p<2;p++)for(let q=0;q<2;q++)meat[p][q]+=u*vi[p]*vj[q];}
+    if(method==='hc3'){
+      for(let i=0;i<n;i++){const h=1/n+(rows[i].xmodel-mx)**2/ssx;accrue(i,i,1/(1-h)**2);}
+    } else if(method==='hac2'){
+      for(let i=0;i<n;i++)accrue(i,i,1);
+      for(let l=1;l<=2;l++){const w=1-l/3;for(let i=l;i<n;i++){accrue(i,i-l,w);accrue(i-l,i,w);}}
+    } else throw Error('Método inválido');
+    cov=matrix2mul(matrix2mul(inv,meat),inv);
+  }
+  const sea=Math.sqrt(Math.max(0,cov[0][0])),seb=Math.sqrt(Math.max(0,cov[1][1]));
+  const ta=a/sea,tb=b/seb;
+  return {a,b,r2,n,se_a:sea,se_b:seb,t_a:ta,t_b:tb,p_a:pvalueT(ta,n-2),p_b:pvalueT(tb,n-2),
+    rmse:Math.sqrt(sse/n), fitted,resid, rows, method};
+}
+
+const DATA=[{"fecha":"2019-12","FIX_promedio_mensual":19.1071,"INPC_general":105.934},{"fecha":"2020-01","FIX_promedio_mensual":18.804,"INPC_general":106.447},{"fecha":"2020-02","FIX_promedio_mensual":18.8443,"INPC_general":106.889},{"fecha":"2020-03","FIX_promedio_mensual":22.3784,"INPC_general":106.838},{"fecha":"2020-04","FIX_promedio_mensual":24.2658,"INPC_general":105.755},{"fecha":"2020-05","FIX_promedio_mensual":23.423,"INPC_general":106.162},{"fecha":"2020-06","FIX_promedio_mensual":22.299,"INPC_general":106.743},{"fecha":"2020-07","FIX_promedio_mensual":22.4033,"INPC_general":107.444},{"fecha":"2020-08","FIX_promedio_mensual":22.2072,"INPC_general":107.867},{"fecha":"2020-09","FIX_promedio_mensual":21.681,"INPC_general":108.114},{"fecha":"2020-10","FIX_promedio_mensual":21.2705,"INPC_general":108.774},{"fecha":"2020-11","FIX_promedio_mensual":20.3819,"INPC_general":108.856},{"fecha":"2020-12","FIX_promedio_mensual":19.9651,"INPC_general":109.271},{"fecha":"2021-01","FIX_promedio_mensual":19.9215,"INPC_general":110.21},{"fecha":"2021-02","FIX_promedio_mensual":20.3097,"INPC_general":110.907},{"fecha":"2021-03","FIX_promedio_mensual":20.7555,"INPC_general":111.824},{"fecha":"2021-04","FIX_promedio_mensual":20.0153,"INPC_general":112.19},{"fecha":"2021-05","FIX_promedio_mensual":19.9631,"INPC_general":112.419},{"fecha":"2021-06","FIX_promedio_mensual":20.0301,"INPC_general":113.018},{"fecha":"2021-07","FIX_promedio_mensual":19.9701,"INPC_general":113.682},{"fecha":"2021-08","FIX_promedio_mensual":20.0761,"INPC_general":113.899},{"fecha":"2021-09","FIX_promedio_mensual":20.0487,"INPC_general":114.601},{"fecha":"2021-10","FIX_promedio_mensual":20.4626,"INPC_general":115.561},{"fecha":"2021-11","FIX_promedio_mensual":20.9004,"INPC_general":116.884},{"fecha":"2021-12","FIX_promedio_mensual":20.8918,"INPC_general":117.308},{"fecha":"2022-01","FIX_promedio_mensual":20.4978,"INPC_general":118.002},{"fecha":"2022-02","FIX_promedio_mensual":20.4495,"INPC_general":118.981},{"fecha":"2022-03","FIX_promedio_mensual":20.5562,"INPC_general":120.159},{"fecha":"2022-04","FIX_promedio_mensual":20.1088,"INPC_general":120.809},{"fecha":"2022-05","FIX_promedio_mensual":20.0305,"INPC_general":121.022},{"fecha":"2022-06","FIX_promedio_mensual":20.0237,"INPC_general":122.044},{"fecha":"2022-07","FIX_promedio_mensual":20.5467,"INPC_general":122.948},{"fecha":"2022-08","FIX_promedio_mensual":20.1209,"INPC_general":123.803},{"fecha":"2022-09","FIX_promedio_mensual":20.075,"INPC_general":124.571},{"fecha":"2022-10","FIX_promedio_mensual":19.9845,"INPC_general":125.276},{"fecha":"2022-11","FIX_promedio_mensual":19.4449,"INPC_general":125.997},{"fecha":"2022-12","FIX_promedio_mensual":19.593,"INPC_general":126.478},{"fecha":"2023-01","FIX_promedio_mensual":18.9863,"INPC_general":127.336},{"fecha":"2023-02","FIX_promedio_mensual":18.5986,"INPC_general":128.046},{"fecha":"2023-03","FIX_promedio_mensual":18.3749,"INPC_general":128.389},{"fecha":"2023-04","FIX_promedio_mensual":18.0855,"INPC_general":128.363},{"fecha":"2023-05","FIX_promedio_mensual":17.7373,"INPC_general":128.084},{"fecha":"2023-06","FIX_promedio_mensual":17.2412,"INPC_general":128.214},{"fecha":"2023-07","FIX_promedio_mensual":16.9049,"INPC_general":128.832},{"fecha":"2023-08","FIX_promedio_mensual":16.9766,"INPC_general":129.545},{"fecha":"2023-09","FIX_promedio_mensual":17.3077,"INPC_general":130.12},{"fecha":"2023-10","FIX_promedio_mensual":18.0823,"INPC_general":130.609},{"fecha":"2023-11","FIX_promedio_mensual":17.3767,"INPC_general":131.445},{"fecha":"2023-12","FIX_promedio_mensual":17.186,"INPC_general":132.373},{"fecha":"2024-01","FIX_promedio_mensual":17.0873,"INPC_general":133.555},{"fecha":"2024-02","FIX_promedio_mensual":17.0898,"INPC_general":133.681},{"fecha":"2024-03","FIX_promedio_mensual":16.7918,"INPC_general":134.065},{"fecha":"2024-04","FIX_promedio_mensual":16.8104,"INPC_general":134.336},{"fecha":"2024-05","FIX_promedio_mensual":16.7936,"INPC_general":134.087},{"fecha":"2024-06","FIX_promedio_mensual":18.2174,"INPC_general":134.594},{"fecha":"2024-07","FIX_promedio_mensual":18.1117,"INPC_general":136.003},{"fecha":"2024-08","FIX_promedio_mensual":19.1515,"INPC_general":136.013},{"fecha":"2024-09","FIX_promedio_mensual":19.6316,"INPC_general":136.08},{"fecha":"2024-10","FIX_promedio_mensual":19.7062,"INPC_general":136.828},{"fecha":"2024-11","FIX_promedio_mensual":20.3455,"INPC_general":137.424},{"fecha":"2024-12","FIX_promedio_mensual":20.2661,"INPC_general":137.949},{"fecha":"2025-01","FIX_promedio_mensual":20.549,"INPC_general":138.343},{"fecha":"2025-02","FIX_promedio_mensual":20.4571,"INPC_general":138.726},{"fecha":"2025-03","FIX_promedio_mensual":20.2417,"INPC_general":139.161},{"fecha":"2025-04","FIX_promedio_mensual":20.0564,"INPC_general":139.62},{"fecha":"2025-05","FIX_promedio_mensual":19.4355,"INPC_general":140.012},{"fecha":"2025-06","FIX_promedio_mensual":19.03,"INPC_general":140.405},{"fecha":"2025-07","FIX_promedio_mensual":18.6909,"INPC_general":140.78},{"fecha":"2025-08","FIX_promedio_mensual":18.7063,"INPC_general":140.867},{"fecha":"2025-09","FIX_promedio_mensual":18.499,"INPC_general":141.197},{"fecha":"2025-10","FIX_promedio_mensual":18.4296,"INPC_general":141.708},{"fecha":"2025-11","FIX_promedio_mensual":18.4185,"INPC_general":142.645},{"fecha":"2025-12","FIX_promedio_mensual":18.0739,"INPC_general":143.042}];
+/* Interfaz y gráficos SVG. Sin dependencias ni conexión a internet. */
+const rows=buildData(DATA);
+const $=id=>document.getElementById(id);
+const fmt=(v,d=4)=>Number(v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(v,d=4)=>`${v>=0?'+':'−'}${fmt(Math.abs(v),d)}`;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
+const state={start:'2020-01',end:'2025-12',lag:0,exclude:false,method:'classic'};
+const months=rows.slice(1).map(r=>r.fecha);
+for(let id of ['start','end']){
+  $(id).innerHTML=months.map(d=>`<option value="${d}">${d}</option>`).join('');
+  $(id).value=state[id];
+  $(id).addEventListener('change',()=>{state[id]=$(id).value; render();});
+}
+$('lag').addEventListener('change',()=>{state.lag=Number($('lag').value); render()});
+$('exclude').addEventListener('change',()=>{state.exclude=$('exclude').checked; render()});
+$('method').addEventListener('change',()=>{state.method=$('method').value; render()});
+$('reset').addEventListener('click',()=>{Object.assign(state,{start:'2020-01',end:'2025-12',lag:0,exclude:false,method:'classic'});
+  for(let k of ['start','end','lag','exclude','method'])$(k)[k==='exclude'?'checked':'value']=state[k];render();});
+$('scenario').addEventListener('input',()=>{const s=Number($('scenario').value);$('scenarioValue').textContent=signed(s,1)+'%';
+ if(window.currentModel)$('scenarioOutput').textContent=fmt(window.currentModel.a+window.currentModel.b*s,3)+'%';});
+
+function range(xs){let a=Math.min(...xs),b=Math.max(...xs);if(!(a<b)){a-=1;b+=1;}const pad=(b-a)*.11;return [a-pad,b+pad];}
+function svgFrame(W,H){return {W,H,L:67,R:21,T:25,B:62,PW:W-88,PH:H-87};}
+function chartBase(W,H,xmin,xmax,ymin,ymax,xlabel,ylabel,xTickLabels=null){
+  const g=svgFrame(W,H),xx=v=>g.L+(v-xmin)/(xmax-xmin)*g.PW,yy=v=>g.T+g.PH-(v-ymin)/(ymax-ymin)*g.PH;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ylabel)} en función de ${esc(xlabel)}" style="width:100%;height:auto;overflow:visible">`;
+  for(let k=0;k<=4;k++){const v=ymin+k*(ymax-ymin)/4,y=yy(v);s+=`<line x1="${g.L}" y1="${y}" x2="${W-g.R}" y2="${y}" stroke="#e6edf0"/><text x="${g.L-9}" y="${y+4}" font-size="10" text-anchor="end" fill="#667e8a">${fmt(v,1)}</text>`;}
+  for(let k=0;k<=4;k++){const v=xmin+k*(xmax-xmin)/4,x=xx(v);s+=`<line x1="${x}" y1="${g.T}" x2="${x}" y2="${g.T+g.PH}" stroke="#f3f6f8"/><text x="${x}" y="${H-g.B+21}" font-size="10" text-anchor="middle" fill="#667e8a">${xTickLabels?esc(xTickLabels[k]):fmt(v,1)}</text>`;}
+  s+=`<text x="${(g.L+W-g.R)/2}" y="${H-9}" text-anchor="middle" font-size="12" fill="#426178">${esc(xlabel)}</text>`;
+  s+=`<text transform="translate(15 ${g.T+g.PH/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#426178">${esc(ylabel)}</text>`;
+  return {g,xx,yy,s};
+}
+function scatterSvg(m){
+  const x=m.rows.map(r=>r.xmodel),y=m.rows.map(r=>r.y);const [xmin,xmax]=range(x),[ymin,ymax]=range(y);
+  const z=chartBase(680,350,xmin,xmax,ymin,ymax,state.lag?`FIX con rezago de ${state.lag} mes(es) (%)`:'Variación mensual FIX (%)','Inflación mensual (%)');
+  let s=z.s;
+  const yA=m.a+m.b*xmin,yB=m.a+m.b*xmax;
+  s+=`<line x1="${z.xx(xmin)}" y1="${z.yy(yA)}" x2="${z.xx(xmax)}" y2="${z.yy(yB)}" stroke="#d2a05d" stroke-width="3"/>`;
+  m.rows.forEach((r,i)=>{const special=['2020-03','2020-04'].includes(r.fecha),radii=special?6:4;
+   s+=`<circle cx="${z.xx(r.xmodel)}" cy="${z.yy(r.y)}" r="${radii}" fill="${special?'#d36a72':'#0b837c'}" stroke="white" stroke-width="1" opacity=".87"><title>${r.fecha}: FIX ${signed(r.xmodel,2)}%, inflación ${signed(r.y,2)}%</title></circle>`;
+   if(special&&state.lag===0)s+=`<text x="${z.xx(r.xmodel)-5}" y="${z.yy(r.y)-12}" font-size="10" text-anchor="end" fill="#c25f68">${r.fecha}</text>`;
+  });
+  return s+'</svg>';
+}
+function plotSeries(dataset,key,label,col){
+  const W=640,H=250;let ys=dataset.map(r=>r[key]);const [lo,hi]=range([...ys,0]);
+  const z=chartBase(W,H,0,Math.max(1,dataset.length-1),lo,hi,'Mes',label,Array.from({length:5},(_,k)=>dataset[Math.round(k*(dataset.length-1)/4)].fecha));
+  let s=z.s;
+  const pts=ys.map((v,i)=>`${z.xx(i)},${z.yy(v)}`).join(' ');
+  const zero=z.yy(0);s+=`<line x1="${z.g.L}" x2="${W-z.g.R}" y1="${zero}" y2="${zero}" stroke="#9bb2be" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  s+=`<polyline points="${pts}" stroke="${col}" fill="none" stroke-width="2.6" stroke-linejoin="round"/>`;
+  dataset.forEach((r,i)=>s+=`<circle cx="${z.xx(i)}" cy="${z.yy(r[key])}" r="2.5" fill="${col}"><title>${r.fecha}: ${signed(r[key],2)}%</title></circle>`);
+  return s+'</svg>';
+}
+function residualSvg(m){
+  const W=680,H=230,ys=m.resid;const maxabs=Math.max(.1,...ys.map(v=>Math.abs(v)))*1.15;
+  const z=chartBase(W,H,0,Math.max(1,m.n-1),-maxabs,maxabs,'Mes','Error estimado (pp)',Array.from({length:5},(_,k)=>m.rows[Math.round(k*(m.n-1)/4)].fecha));
+  let s=z.s;
+  const width=Math.max(2,(z.g.PW/m.n)*.75);
+  m.resid.forEach((v,i)=>{const y0=z.yy(0),yv=z.yy(v);
+    s+=`<rect x="${z.xx(i)-width/2}" y="${Math.min(y0,yv)}" width="${width}" height="${Math.max(.8,Math.abs(y0-yv))}" fill="${v<0?'#d36a72':'#0b837c'}" opacity=".8"><title>${m.rows[i].fecha}: residuo ${signed(v,3)} pp</title></rect>`;
+  });return s+'</svg>';
+}
+function setNote(text){$('note').textContent=text;}
+function render(){
+  if(state.start>state.end){setNote('La fecha inicial no puede ser posterior a la final.');return;}
+  let d=selectData(rows,state.start,state.end,state.lag,state.exclude),m;
+  try{m=regression(d,state.method);}catch(e){setNote(e.message);return;}
+  window.currentModel=m;
+  $('loading').hidden=true;
+  $('content').hidden=false;
+  setNote(`Muestra: ${state.start} a ${state.end} · ${m.n} observaciones útiles · rezago X = ${state.lag} · método ${$('method').selectedOptions[0].text}.`);
+  $('metricSlope').textContent=signed(m.b);$('metricR2').textContent=fmt(m.r2);$('metricP').textContent=fmt(m.p_b);$('metricN').textContent=m.n;
+  $('eq').textContent=`Ŷ = ${fmt(m.a)} ${m.b>=0?'+':'−'} ${fmt(Math.abs(m.b))} × X`;
+  $('eval').textContent=`Por cada aumento de 1% en la variación del FIX, la inflación mensual estimada cambia ${signed(m.b)} puntos porcentuales. El modelo explica ${fmt(100*m.r2,2)}% de la variabilidad observada. Es una asociación, no una prueba causal.`;
+  $('scatter').innerHTML=scatterSvg(m);
+  $('lineX').innerHTML=plotSeries(m.rows,'x','Variación FIX (%)','#0b837c');
+  $('lineY').innerHTML=plotSeries(m.rows,'y','Inflación mensual (%)','#d36a72');
+  $('residual').innerHTML=residualSvg(m);
+  $('significance').innerHTML=m.p_b<.05?`<span class="status okay">p &lt; 0.05 según ${esc($('method').selectedOptions[0].text)}; se rechaza b = 0.</span>`:
+    `<span class="status soft">p ≥ 0.05 según ${esc($('method').selectedOptions[0].text)}; no se rechaza b = 0.</span>`;
+  $('coef').innerHTML=`<tr><td>Constante (a)</td><td>${fmt(m.a,5)}</td><td>${fmt(m.se_a,5)}</td><td>${fmt(m.t_a,3)}</td><td>${fmt(m.p_a,5)}</td></tr>
+    <tr><td>Pendiente (b)</td><td>${fmt(m.b,5)}</td><td>${fmt(m.se_b,5)}</td><td>${fmt(m.t_b,3)}</td><td>${fmt(m.p_b,5)}</td></tr>`;
+  $('scenarioOutput').textContent=fmt(m.a+m.b*Number($('scenario').value),3)+'%';
+  $('scenarioValue').textContent=signed(Number($('scenario').value),1)+'%';
+  let full=regression(selectData(rows,state.start,state.end,state.lag,false),state.method);
+  let reduced=regression(selectData(rows,state.start,state.end,state.lag,true),state.method);
+  $('sensitivity').innerHTML=`<tr><td>Muestra completa</td><td>${full.n}</td><td>${signed(full.b)}</td><td>${fmt(full.r2)}</td><td>${fmt(full.p_b)}</td></tr><tr><td>Sin marzo/abril 2020</td><td>${reduced.n}</td><td>${signed(reduced.b)}</td><td>${fmt(reduced.r2)}</td><td>${fmt(reduced.p_b)}</td></tr>`;
+  const show=d.slice(0,12);$('rawTable').innerHTML=show.map(r=>`<tr><td>${r.fecha}</td><td>${fmt(r.fix,4)}</td><td>${fmt(r.inpc,3)}</td><td>${signed(r.x,3)}</td><td>${signed(r.y,3)}</td></tr>`).join('');
+  $('dataMore').textContent=`Mostrando 12 de ${d.length} filas; descarga el CSV para consultar todas.`;
+  $('smallWarning').hidden=m.n>=40;
+}
+function downloadFile(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('download').addEventListener('click',()=>{
+ const dat=selectData(rows,state.start,state.end,state.lag,state.exclude),m=regression(dat,state.method);
+ let csv='fecha,FIX_promedio_mensual,INPC_general,X_variacion_FIX_pct,Y_inflacion_mensual_pct,X_modelo_pct,Y_ajustada_pct,residuo_pp\n';
+ dat.forEach((r,i)=>csv+=`${r.fecha},${r.fix},${r.inpc},${r.x},${r.y},${r.xmodel},${m.fitted[i]},${m.resid[i]}\n`);
+ downloadFile('Macrolab_Datos_y_Regresion.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+});
+$('downloadSummary').addEventListener('click',()=>{
+ const m=window.currentModel;
+ const txt=`MACROLAB — FIX E INPC (MÉXICO)\nMuestra: ${state.start} a ${state.end}; n=${m.n}; rezago X=${state.lag}; método=${state.method}\nEcuación: Y = ${m.a.toFixed(6)} + (${m.b.toFixed(6)}) X\nR²=${m.r2.toFixed(6)}\nSE(b)=${m.se_b.toFixed(6)}\nt(b)=${m.t_b.toFixed(5)}\np(b)=${m.p_b.toFixed(7)}\n\nResultados descriptivos, no causales.\nBase compilada para proyecto Macro II; pendiente cotejo oficial directo FIX 2024-2025.\nFuentes: https://www.inegi.org.mx/temas/inpc/ ; https://www.banxico.org.mx/SieInternet/\n`;
+ downloadFile('MacroLab_Informe.txt',txt,'text/plain;charset=utf-8');
+});
+render();
+
+</script>
+</body></html>
